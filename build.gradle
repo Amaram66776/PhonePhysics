@@ -1,3 +1,12 @@
-plugins {
-    id 'com.android.application' version '8.7.3' apply false
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.phonephysics.demo'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.phonephysics.demo'
+        minSdk 26
+        targetSdk 34
+        versionCode 3
+        versionName '3.0'
+    }
 }
