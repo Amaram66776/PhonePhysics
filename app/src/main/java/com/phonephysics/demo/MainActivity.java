@@ -77,7 +77,7 @@ public class MainActivity extends Activity implements SensorEventListener {
     void walls(Ball b){if(b.x<radius){b.x=radius;b.vx=Math.abs(b.vx)*bounce;}if(b.x>w-radius){b.x=w-radius;b.vx=-Math.abs(b.vx)*bounce;}if(b.y<radius){b.y=radius;b.vy=Math.abs(b.vy)*bounce;}if(b.y>h-radius){b.y=h-radius;b.vy=-Math.abs(b.vy)*bounce;}}
     void update(){long now=System.nanoTime();float dt=last==0?.016f:Math.min(.035f,(now-last)/1e9f);last=now;if(effect!=null)effect.invalidate();
         for(Ball b:balls){if(b.held)continue;float ax=gx*dp(35),ay=gy*dp(35);switch(mode){case 1:ax+=random.nextFloat()*dp(2400)-dp(1200);ay+=random.nextFloat()*dp(2400)-dp(1200);break;case 2:ax=ay=0;break;case 3:if(magnet){ax+=(magnetX-b.x)*5;ay+=(magnetY-b.y)*5;}break;case 5:float dx=w/2f-b.x,dy=h/2f-b.y;ax=dx*1.2f-dy*2;ay=dy*1.2f+dx*2;break;case 6:ax+=(w/2f-b.x)*3;ay+=(h/2f-b.y)*3;break;case 7:ax=-ax;ay=-ay;break;
-            case 10: {float dx=w/2f-b.x,dy=h/2f-b.y;ax=dx*2.8f-dy*1.1f;ay=dy*2.8f+dx*1.1f;break;}
+            case 10: {float dx10=w/2f-b.x,dy10=h/2f-b.y;ax=dx10*2.8f-dy10*1.1f;ay=dy10*2.8f+dx10*1.1f;break;}
             case 11: ax=0;ay=dp(480);if(b.y>h-radius-dp(4)&&Math.abs(b.vy)<dp(180)){b.vy=-dp(900+random.nextInt(300));b.vx=dp(random.nextInt(600)-300);}break;
             case 12: {float dx=b.x-(magnet?magnetX:w/2f),dy=b.y-(magnet?magnetY:h/2f);float d=Math.max(dp(20),(float)Math.hypot(dx,dy));ax=dx/d*dp(700);ay=dy/d*dp(700);break;}
             case 13: ax=dp(550)*(float)Math.sin(now/1e9);ay=gy*dp(12);break;
